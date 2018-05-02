@@ -14,9 +14,8 @@ Here is a step-by-step guide for MacOSX High Sierra 10.13.
      sudo xcodebuild -license
 
 - install MacPorts for your version of the Mac operating system
-    - `High Sierra 10.13`_ 
-    .. _High Sierra 10.13: https://distfiles.macports.org/MacPorts/MacPorts-2.4.3-10.13-HighSierra.pkg
 
+    `High Sierra 10.13 <https://distfiles.macports.org/MacPorts/MacPorts-2.4.3-10.13-HighSierra.pkg>`_
 
 
 
