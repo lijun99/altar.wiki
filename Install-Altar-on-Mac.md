@@ -1,5 +1,0 @@
-Prerequisite software
-=====================
-
-Install macport 
----------------
