@@ -28,19 +28,20 @@ The detailed steps are as follows:
      - `macOS High Sierra 10.13 <https://distfiles.macports.org/MacPorts/MacPorts-2.4.3-10.13-HighSierra.pkg>`_
      - `macOS Sierra v10.12 <https://distfiles.macports.org/MacPorts/MacPorts-2.4.3-10.12-Sierra.pkg>`_
 
-  Click the downloaded ``.pkg`` file from browser or Finder to install Macports. The default installation location is ``/opt/local``. To check whether Macports is installed, you may run::
+  Click the downloaded ``.pkg`` file from browser or Finder to install Macports. The default installation location of Macports is ``/opt/local``. To check whether Macports is installed properly, you may run::
 
       $ which port
       /opt/local/bin/port
 
+If nothing is shown, you may need to set up the right path to Macports by ::
+
+     $ export PATH=/opt/local/bin:$PATH
+
+and run ``which port`` command again. 
+
 - Update Macports repo ::
      
       $ sudo port -v selfupdate
-
-  To keep your Macports update, please run these commands periodically ::
-      
-      $ sudo port -v selfupdate
-      $ sudo port upgrade outdated
 
 - Some useful ``port`` commands ::
   
@@ -55,7 +56,10 @@ The detailed steps are as follows:
       $ sudo port select --set gcc mp-gcc7 #to use gcc7 as the default gcc/g++ compiler
       $ sudo port select --set gcc none #to use the mac clang as the default gcc/g++ compiler
       ### list installed packages 
-      # sudo port installed 
+      $ sudo port installed 
+      ### update Macports (run periodically)
+      $ sudo port -v selfupdate
+      $ sudo port upgrade outdated
 
 
 Install required packages for pyre/altar
