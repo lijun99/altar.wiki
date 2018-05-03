@@ -150,7 +150,7 @@ Create mm config file for pyre
 
 Create a ``config.def`` file under ``${HOME}/tools/pyre/.mm`` directory. 
 
-:content: `${HOME}/tools/pyre/.mm/config.def <https://raw.githubusercontent.com/lijun99/altar-install/master/mac/config.def>`_ 
+:content: `${HOME}/tools/pyre/.mm/config.def <https://github.com/lijun99/altar-install/blob/master/mac/config.def>`_ 
 :download link: `config.def <https://raw.githubusercontent.com/lijun99/altar-install/master/mac/config.def>`_ 
 
   ::
