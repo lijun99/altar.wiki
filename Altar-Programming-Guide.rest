@@ -1,0 +1,37 @@
+============================================
+AlTar(2.0) Programmin Guide (For Developers)
+============================================
+
+.. sectnum::
+
+.. contents:: Table of Contents
+
+
+Introduction
+============
+
+
+Data Types and Structures
+=========================
+
+
+Matrix/Vector
+-------------
+The Matrix/Vector is based on GSL Matrix/Vector. 
+
+GSL matrix (size1, size2) -> (rows, cols) and is row-major. 
+
+
+Basic matrix/vector operations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    mat = altar.matrix(shape=(rows, cols)) # create a new matrix with dimension rows x cols (row-major)
+    mat.zero() # initialize 0 to each element
+    mat.fill(number) # 
+    mat_clone = mat.clone() # 
+    mat1.copy(mat2)
+
+
+
