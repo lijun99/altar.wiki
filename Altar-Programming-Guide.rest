@@ -34,4 +34,12 @@ Basic matrix/vector operations
     mat1.copy(mat2)
 
 
+Altar framework
+===============
+
+An altar Application consists of different components 
+
+
+
+
 
