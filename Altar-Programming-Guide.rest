@@ -14,6 +14,18 @@ Introduction
 Data Types and Structures
 =========================
 
+Configurable properties
+-----------------------
+
+pyre.properties.array(       pyre.properties.dimensional( pyre.properties.istream(     pyre.properties.set(        
+pyre.properties.bool(        pyre.properties.envpath(     pyre.properties.list(        pyre.properties.str(        
+pyre.properties.catalog(     pyre.properties.envvar(      pyre.properties.normalizer(  pyre.properties.strings(    
+pyre.properties.complex(     pyre.properties.facility(    pyre.properties.object(      pyre.properties.time(       
+pyre.properties.converter(   pyre.properties.float(       pyre.properties.ostream(     pyre.properties.tuple(      
+pyre.properties.date(        pyre.properties.identity(    pyre.properties.path(        pyre.properties.uri(        
+pyre.properties.decimal(     pyre.properties.inet(        pyre.properties.paths(       pyre.properties.uris(       
+pyre.properties.dict(        pyre.properties.int(         pyre.properties.property(    pyre.properties.validator( 
+
 
 Matrix/Vector
 -------------
@@ -21,6 +33,14 @@ The Matrix/Vector is based on GSL Matrix/Vector.
 
 GSL matrix (size1, size2) -> (rows, cols) and is row-major. 
 
+Convert altar array to gsl_vector
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    array = altar.properties.array(default=(0, 0, 0,0))
+    gvector = altar.vector(shape=4)
+    for index, value in enumerate(array): gvector[index] = value
 
 Basic matrix/vector operations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
