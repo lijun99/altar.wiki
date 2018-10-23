@@ -57,7 +57,27 @@ Basic matrix/vector operations
 Altar framework
 ===============
 
-An altar Application consists of different components 
+Application
+-----------
+
+An altar application, as an instance of `altar.shells.application`, is the executor of altar programs and the organizer of other altar components. The four primary components of an altar application are 
+
+- job : to config the run environment, such as number of tasks per host, number of hosts, number of gpus
+- controller: to control the adaptive annealing process, the default is `altar.bayesian.Annealer.Annealer`
+- model: a user-defined package specifying parameters, data, the forward model, as well as other necessary components to construct prior, likelihood, and posterior probabilities pursuant to the Bayes' theorem
+- rng: the random number generator, the default is gsl.rng. 
+
+Other altar components include
+
+- distributions: common pdf functions used for prior distributions    
+- norms: the distance functions used for computing likelihood, such as L2-norm. 
+
+
+
+Controller
+----------
+
+
 
 
 Writing Python bindings for C/C++ modules
