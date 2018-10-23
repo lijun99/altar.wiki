@@ -77,6 +77,13 @@ Other altar components include
 Controller
 ----------
 
+An altar controller is a Markov-Chain Monte-Carlo sampler. The current controller is based on the CATMIP, or an adaptive annealing algorithm. Here, we assign a `beta` power to the likelihood and vary `beta` from 0 to 1 in steps.   
+
+- scheduler: control how beta varies, the default is COV scheduler.
+- sampler: Metropolis sampler for each beta step, as a burn-in process
+- worker: sequential, mpi, cuda annealing methods
+- Coolingstep: 
+-  
 
 
 
