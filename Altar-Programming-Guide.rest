@@ -85,6 +85,10 @@ An altar controller is a Markov-Chain Monte-Carlo sampler. The current controlle
 - Coolingstep: 
 -  
 
+Altar application configuration file `.pfg`
+===========================================
+
+Most configurations are loaded by the configuration file (for most classes, current __init__.py method takes no input parameters). 
 
 
 Writing Python bindings for C/C++ modules
