@@ -1,0 +1,53 @@
+===========================================================
+AlTar(2.0) Installation Guide (Linux) for cuda test version
+===========================================================
+
+.. sectnum::
+
+.. contents:: Table of Contents
+
+
+Prerequisites
+~~~~~~~~~~~~~
+
+List of required libraries
+--------------------------
+To compile altar/pyre, the following software or libraries are required ::
+
+      python3  >= 3.6 (**must**)
+      gcc >= gcc6 (**must**)
+      gsl
+      hdf5
+      postgresql 
+      openmpi 
+      
+      make >= 4 
+    
+      openblas (recommended)
+      cuda >= 9.0   
+    
+It is recommended that you download the source code and compile these packages by your own. (Most systems come with older versions of python3/gcc; they won't be able to catch the pace of pyre or Michael.)
+      
+
+Download mm/pyre/altar
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+Choose a directory where you plan to put all files, e.g., ``${HOME}/tools``, and define it as ``ALTAR_SRC_DIR`` 
+(the following guide assumes ``bash``, please switch to ``bash`` if you are using other shells)
+::
+      
+      $ mkdir -p ${HOME}/tools/src
+      $ cd ${HOME}/tools/src
+
+Download the config/pyre/altar from their ``github`` repositories::
+
+      $ git clone https://github.com/aivazis/config.git
+      $ git clone https://github.com/aivazis/mm.git
+(before cuda branch is merged to master, use the following repos instead):
+      $ git clone https://github.com/pyre/pyre.git
+      $ git clone https://github.com/AlTarFramework/altar.git
+
+You shall see three directories ``config``, ``pyre``, ``altar`` under ``${HOME}/tools``. 
+
+For developers: the instructions on how to sync with github repos will be provided elsewhere. 
+
+
