@@ -14,11 +14,9 @@ Overview
 Seismic Static/KinematicG Models
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Currently, only GPU version works. 
-
 Static Inversion script
 -----------------------
-The static inversion is a linear model, d = G M, where G is the Green's function, M are strike/dip slips for each patch, and d is the predicted observation.
+The static inversion is a linear model, d = G M, where G (Green's function) is a matrix with the dimension(observations, parameters), M (strike/dip slips for each patch) is a vector of the size equal to the total number of parameters, and d (data) is a vector of the size equal to the number of observed data points. 
 
 A sample script for static inversion ``cudastatic.pfg`` 
 
