@@ -106,6 +106,39 @@ A sample script for static inversion ``cudastatic.pfg``
 
     ; end of file
 
+ParameterSets(psets)
+--------------------
+
+A model usually consists of several parameter sets. For example, strike slips, dip slips, and insar ramps (you could use any name of your preference for each parameterset). The parameters will be arranged in orders in a theta matrix (samples, parameters) in simulation. In order that their orders are consistent with the provided Green's function, users need to specify the order in ``psets_list`` at first ::
+
+    psets_list = [strikeslip, dipslip]
+
+Each parameter set has a count (e.g. the count of the strikeslip parameterset is the same as the number of patches), and a prior distribution, uniform/gaussian/truncated gaussian ... If the preparation distribution to initialize samples is different, an additional ``prep`` option can be used. For example, ::
+
+    psets:
+        strikeslip = altar.cuda.models.parameterset ;we won't need this after gpu/cpu code are merged
+        strikeslip:
+            count = {cudastatic.model.patches} 
+            prior = altar.cuda.distributions.gaussian ; we only need say gaussian after gpu/cpu code are merged
+            prior:
+                mean = 0
+                sigma = 0.5
+ 
+Here, Gaussian distribution is also used to prepare/initialize samples. For dip slips, we prefer their sum to conform the certain moment magnitude scale, and a moment distribution (combining Dirichlet and Gaussian) is used to initialize samples. ::
+
+        dipslip:
+            count = {cudastatic.model.patches}
+            prep = altar.models.seismic.cuda.moment
+            prep:
+                support = (-0.5, 20) ; slip range
+                Mw_mean = 7.3 ; mean moment magnitude scale
+                Mw_sigma = 0.2 ; sd for moment magnitude scale
+                Mu = 30 ; in GPa
+                area = 400 ; patch area in km^2
+            prior = altar.cuda.distributions.uniform
+            prior:
+                support = (-0.5, 20)
+
 
 Inputs
 ------
@@ -135,13 +168,49 @@ job configurations
 
 You only need to call ``cudaStatic`` to run the program, which handles multi-threads, multi-hosts by the job configuration in the script file. 
 
+Examples: 
+    * For single thread gpu job on GPU n ::
 
+        ; run configuration
+        job.tasks = 1 ; number of tasks per host
+        job.gpus = 1  ; number of gpus per task
+        job.gpuprecision = float32 ; double(float64) or single(float32) precision for gpu computations
+        job.gpuids = [n] ; a list gpu device ids for tasks on each host, default range(job.gpus)
+   
+    * For multiple threads/gpus, the MPI shell should be enabled. If ``job.gpuids`` is not specified, the program will use the first n-GPUs. Otherwise, you could specify which GPUs are used (they could the same if you would like to share some tasks on the same GPU). For a 4-thread gpu job on GPUs 4,5,6,7 ::
+
+        ; run configuration
+        job.tasks = 4 ; number of tasks per host
+        job.gpus = 1  ; number of gpus per task
+        job.gpuprecision = float32 ; double(float64) or single(float32) precision for gpu computations
+        job.gpuids = [4,5,6,7] ; a list gpu device ids for tasks on each host, default range(job.gpus)
+     
+
+        ; shell 
+        shell = mpi.shells.mpirun ; for running with mpi
+
+You may also provide more options to the MPI shell,  ::
+
+        ; for parallel runs
+        mpi.shells.mpirun # altar.plexus.shell:
+            extra = -mca btl self,tcp
+
+Outputs
+-------
+
+The Bayesian sampling results are written to a directory specified under archiver ::
+
+        controller:
+            archiver:
+                output_dir = results/static ; output directory
+                output_freq = 3 ; output frequency in beta steps
+
+while ``output_freq`` specifies how frequent (in beta steps) you prefer the sampling results are written to files. The final results will always be outputted. 
+
+Each output is in HDF5 format, with names ``step_nnn.h5``. ``nnn`` is the number of the beta step. The HDF5 includes three data groups, Annealer, ParameterSets, and Bayesian. Annealer group includes datasets which provide annealing information, such as beta, the covariance matrix for gaussian proposal. Parametersets group includes all parametersets. Instead of one big theta, we now sort them into different datasets according to their names, each data set has the dimension (samples, count). Bayesian group includes prior, datalikelihood, and posterior datasets (each has the dimension samples), which are Bayesian statistics for each sample. 
 
 
   
- 
-
- 
 
 
 
