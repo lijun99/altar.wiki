@@ -107,22 +107,22 @@ A sample script for static inversion ``cudastatic.pfg``
 ParameterSets(psets)
 --------------------
 
-A model usually consists of several parameter sets. For example, strike slips, dip slips, and insar ramps (you could use any name of your preference for each parameterset). The parameters will be arranged in orders in a theta matrix (samples, parameters) in simulation. In order that their orders are consistent with the provided Green's function, users need to specify the order in ``psets_list`` at first ::
+A model usually consists of several parameter sets. For example, strike slips, dip slips, and insar ramps in the static model (you could use any name of your preference for each parameter set). The parameters will be arranged in orders in a theta matrix (samples, parameters) in simulation, which should be consistent with the provided Green's function. To enforce the order, users need to specify it in a ``psets_list`` trait at first ::
 
     psets_list = [strikeslip, dipslip]
 
-Each parameter set has a count (e.g. the count of the strikeslip parameterset is the same as the number of patches), and a prior distribution, uniform/gaussian/truncated gaussian ... If the preparation distribution to initialize samples is different, an additional ``prep`` option can be used. For example, ::
+Each parameter set has a ``count`` trait (e.g. the count of the strikeslip parameterset is the same as the number of patches), and a ``prior`` trait for its prior distribution, uniform/gaussian/truncated gaussian ... If the distribution to prepare/initialize samples is different, an additional ``prep`` trait can be used. For example, ::
 
     psets:
         strikeslip = altar.cuda.models.parameterset ;we won't need this after gpu/cpu code are merged
         strikeslip:
             count = {cudastatic.model.patches} 
-            prior = altar.cuda.distributions.gaussian ; we only need say gaussian after gpu/cpu code are merged
+            prior = altar.cuda.distributions.gaussian ; we only need to say gaussian after gpu/cpu code are merged
             prior:
                 mean = 0
                 sigma = 0.5
  
-Here, Gaussian distribution is also used to prepare/initialize samples. For dip slips, we prefer their sum to conform the certain moment magnitude scale, and a moment distribution (combining Dirichlet and Gaussian) is used to initialize samples. ::
+For dip slips, we start with samples with their sum conforming to certain moment magnitude scale, and a moment distribution (combining Dirichlet and Gaussian distributions) is used as a ``prep`` ::
 
         dipslip:
             count = {cudastatic.model.patches}
@@ -140,7 +140,7 @@ Here, Gaussian distribution is also used to prepare/initialize samples. For dip 
 
 Inputs
 ------
-HDF5 files (with suffix ``.h5``) are preferred because the metadata for each data set is included, such as dimensions, precision. For static model, the ``.txt`` or ``.bin`` inputs from AlTar-1.1 are also supported. 
+HDF5 files (with suffix ``.h5``) are recommended since the metadata for each data set is included with h5 file, such as dimensions, precision. For static model, the support for ``.txt`` or ``.bin`` inputs from AlTar-1.1 is currently preserved. 
 
 A conversion tool ``H5Converter`` is provided if you need to convert any ``.txt`` or ``.bin`` files to ``.h5``.
 
@@ -149,7 +149,7 @@ Examples:
 
         H5Converter --inputs=static.gf.txt 
 
-    * convert a binary file to hdf5, additional precision and shape information should be provided ::
+    * convert a binary file to hdf5, additional precision (default=float32) and shape (default = 1d vector and will be reshaped to 2d in program if needed) information can be added ::
     
         H5Converter --inputs=kinematicG.gf.bin --precision='float32' --shape=[100,11000]
 
