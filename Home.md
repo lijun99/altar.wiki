@@ -1,4 +1,5 @@
-AlTar 2.0 CUDA version Wiki
+# AlTar 2.0 CUDA version Wiki
+
 
 [Installation guide](https://github.com/lijun99/altar/wiki/AlTar-2.0-CUDA-Installation-Guide
 
