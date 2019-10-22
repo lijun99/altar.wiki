@@ -6,6 +6,43 @@ AlTar 2.0 CUDA Installation Guide
 
 .. contents:: Table of Contents
 
+Overview
+~~~~~~~~
+
+AlTar is based on `pyre <https://github.com/pyre/pyre>`__, a framework to build scientific applications with Python. In order to install and run altar, one needs to download the source code of pyre and altar, and compile/install these two packages from the source code. (Other installation methods, such as conda, pip, or docker images may be supported in the future). 
+
+An altar/pyre application package (including themselves) in general has C/C++/CUDA/Fortran code, Python extension/wrappers for C/C++/CUDA/Fortran routines, and Python programs/scripts. The convention to arrange the source files (e.g., in SRC directory) and the compiled products (e.g., in DEST directory) is as follows (using an application named MyApp as an example): 
+
+* The C/C++/CUDA/Fortran source files as well as their header files are located at ``SRC/lib``. They are compiled into a shared library ``libMyApp.so`` to ``DEST/lib`` while the header files are copied to ``DEST/include``. 
+* The source files of Python extension/wrappers for C/C++/CUDA/Fortran routines are located at ``SRC/ext`` (we recommend the cpython approach, while other semi-automatic wrapping tools such as cython, SWIG are also supported). They are compiled into a shared library to ``DEST/packages/MyApp/ext`` directory; these modules can be loaded in Python. The header file ``capsules.h`` which contains definitions of Python capsules of C/C++ objects is copied to ``DEST\include`` as APIs. 
+* the Python programs/scripts are located at ``SRC/MyApp`` or ``SRC/packages/MyApp``. They are copied/compiled to ``DEST/packages/MyApp``. One could add ``DEST/packages`` to the environmental variable ``PYTHONPATH`` for Python to load the packages.
+* The executables, e.g., MyApp, a dedicated Python script to invoke the application, are located at ``SRC/bin`` and are copied to ``DEST/bin`` upon compilation. 
+An application could also have documentations, examples, tests in additional directories. 
+
+We adopt the `mm <https://github.com/aivazis/mm>`__ build tool (please note that it is different from the old mm, or `config <https://github.com/aivazis/config>`__ build tool) to compile/install pyre and altar. The ``mm``  build automation tool follows the source/products file organizations as described above. Each altar/pyre application requires an ``mm`` build description file, similar to Makefile in GNU Make, e.g., ``MyApp.mm`` located at ``SRC/.mm`` directory. For altar and pyre, ``altar.mm`` and ``pyre.mm`` are provided with the source code.  
+
+Downloads
+~~~~~~~~~
+
+Choose a directory where you plan to put all files, e.g., ``${HOME}/tools``, and define it as ``ALTAR_SRC_DIR`` 
+(the following guide assumes ``bash``, please switch to ``bash`` if you are using other shells)
+::
+      
+      $ mkdir -p ${HOME}/tools/src
+      $ cd ${HOME}/tools/src
+
+Download the config/pyre/altar from their ``github`` repositories::
+
+      $ git clone https://github.com/aivazis/config.git
+      $ git clone https://github.com/aivazis/mm.git
+(before cuda branch is merged to master, use the following repos instead):
+      $ git clone https://github.com/lijun99/pyre.git
+      $ git clone https://github.com/lijun99/altar.git
+
+You shall see three directories ``config``, ``pyre``, ``altar`` under ``${HOME}/tools``. 
+
+For developers: the instructions on how to sync with github repos will be provided elsewhere. 
+
 
 Prerequisites
 ~~~~~~~~~~~~~
@@ -29,26 +66,7 @@ To compile altar/pyre, the following software or libraries are required ::
 It is recommended that you download the source code and compile these packages by your own. (Most systems come with older versions of python3/gcc; they won't be able to catch the pace of pyre or Michael.)
       
 
-Download mm/pyre/altar
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-Choose a directory where you plan to put all files, e.g., ``${HOME}/tools``, and define it as ``ALTAR_SRC_DIR`` 
-(the following guide assumes ``bash``, please switch to ``bash`` if you are using other shells)
-::
-      
-      $ mkdir -p ${HOME}/tools/src
-      $ cd ${HOME}/tools/src
 
-Download the config/pyre/altar from their ``github`` repositories::
-
-      $ git clone https://github.com/aivazis/config.git
-      $ git clone https://github.com/aivazis/mm.git
-(before cuda branch is merged to master, use the following repos instead):
-      $ git clone https://github.com/lijun99/pyre.git
-      $ git clone https://github.com/lijun99/altar.git
-
-You shall see three directories ``config``, ``pyre``, ``altar`` under ``${HOME}/tools``. 
-
-For developers: the instructions on how to sync with github repos will be provided elsewhere. 
 
 
 
