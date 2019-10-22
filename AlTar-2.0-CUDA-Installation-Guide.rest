@@ -60,29 +60,42 @@ Download the mm/pyre/altar from their ``github`` repositories
 
 You shall observe three directories ``mm``, ``pyre``, ``altar`` under ``${HOME}/tools/src`` directory. 
 
-For developers: the instructions on how to sync with github repos will be provided elsewhere. 
-
-
 Prerequisites
 ~~~~~~~~~~~~~
 
 List of required libraries
 --------------------------
-To compile altar/pyre, the following software or libraries are required ::
+To compile altar/pyre, the libraries or packages are required:
 
-      python3  >= 3.6 (**must**)
-      gcc >= gcc6 (**must**)
-      gsl
-      hdf5
-      postgresql 
-      openmpi 
-      
-      make >= 4 
+* ``python3  >= 3.6``
+*  Python packages: ``numpy``, ``h5py``
+* ``gcc >= gcc6``
+* ``gsl`` 
+* ``hdf5`` 
+* ``postgresql`` 
+* ``mpi``:   ``openmpi`` with ``--enable-mpi-cxx`` option (Note in many clusters which use EasyBuild to compile software packages, the cxx option is disabled) is recommended. Other MPI implementations such as MPICH, Intel MPI are also supported. 
+*  ``make >= 4``
+*  ``cuda >= 9.0`` (certain linear algebra routines are only available after 9.0)   
+* An accelerated BLAS library (recommended), such as ``atlas``, ``openblas``, ``mkl``. 
     
-      openblas (recommended)
-      cuda >= 9.0   
-    
-It is recommended that you download the source code and compile these packages by your own. (Most systems come with older versions of python3/gcc; they won't be able to catch the pace of pyre or Michael.)
+Linux: Ubuntu (18.04) and Debian
+--------------------------------
+
+Linux: REHL, CentOS, Fedora
+---------------------------
+
+Linux: Anaconda3/conda
+----------------------
+
+Linux: with command modules
+---------------------------
+
+MacOSX: Macports 
+----------------
+
+Build pyre
+~~~~~~~~~~
+
       
 
 
