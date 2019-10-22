@@ -19,10 +19,30 @@ An altar/pyre application package (including themselves) in general has C/C++/CU
 * The executables, e.g., MyApp, a dedicated Python script to invoke the application, are located at ``SRC/bin`` and are copied to ``DEST/bin`` upon compilation. 
 An application could also have documentations, examples, tests in additional directories. 
 
-We adopt the `mm <https://github.com/aivazis/mm>`__ build tool (please note that it is different from the old mm, or `config <https://github.com/aivazis/config>`__ build tool) to compile/install pyre and altar. The ``mm``  build automation tool follows the source/products file organizations as described above. Each altar/pyre application requires an ``mm`` build description file, similar to Makefile in GNU Make, e.g., ``MyApp.mm`` located at ``SRC/.mm`` directory. For altar and pyre, ``altar.mm`` and ``pyre.mm`` are provided with the source code.  
+We adopt the `mm <https://github.com/aivazis/mm>`__ build tool (please note that it is different from the old mm, or `config <https://github.com/aivazis/config>`__ build tool) to compile/install pyre and altar. The ``mm``  build automation tool follows the source/products file organizations as described above. Each altar/pyre application requires an ``mm`` build description file, similar to Makefile in GNU Make, e.g., ``MyApp.mm`` located at ``SRC/.mm`` directory. For altar and pyre, ``altar.mm`` and ``pyre.mm`` are provided with the source code. An altar/pyre application may also depend on other libraries/packages (as prerequisites). Users are required to prepare a ``config.mm`` file to provide the path information of these libraries or packages according to their systems. For example, Python3 are required for altar, pyre and other altar/pyre applications. If you use Anaconda3, you need to add the following to ``config.mm``
+::
+ 
+    python.version = 3.7
+    python.dir = /opt/anaconda3
+    python.binpath = /opt/anaconda3/bin
+    python.incpath = /opt/anaconda3/include/python3.7m
+    python.libpath = /opt/anaconda3/lib
+
+You may put the ``config.mm`` file in the ``SRC/.mm`` directory, e.g., ``altar/.mm``, or in the ``${HOME}/.mm`` directory to be shared by all altar/pyre applications.
+
+The general steps of AlTar installation are as follows:
+
+* download the source code of pyre and altar, as well as the mm build tool from github;
+* check/install all the prerequisite libraries/packages;
+* prepare ``config.mm`` file to provide path information of the prerequisite libraries/packages;
+* compile and install ``pyre``;
+* add the path information for ``pyre`` products to ``config.mm``;
+* compile and install ``altar``. 
 
 Downloads
 ~~~~~~~~~
+
+Currently, the CUDA 
 
 Choose a directory where you plan to put all files, e.g., ``${HOME}/tools``, and define it as ``ALTAR_SRC_DIR`` 
 (the following guide assumes ``bash``, please switch to ``bash`` if you are using other shells)
