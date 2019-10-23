@@ -73,10 +73,22 @@ To compile altar/pyre, the libraries or packages are required:
 * ``gsl`` 
 * ``hdf5`` 
 * ``postgresql`` 
-* ``mpi``:   ``openmpi`` with ``--enable-mpi-cxx`` option (Note in many clusters which use EasyBuild to compile software packages, the cxx option is disabled) is recommended. Other MPI implementations such as MPICH, Intel MPI are also supported. 
+* ``mpi``:   ``openmpi`` with ``--enable-mpi-cxx`` option. Other MPI implementations such as MPICH, Intel MPI are also supported. 
 *  ``make >= 4``
 *  ``cuda >= 9.0`` (certain linear algebra routines are only available after 9.0)   
 * An accelerated BLAS library (recommended), such as ``atlas``, ``openblas``, ``mkl``. 
+
+Prepare the ``config.mm`` file
+------------------------------
+The ``mm`` build tool requires ``config.mm`` to locate dependent libraries or packages. Taking Ubuntu 18.04 as an example, the ``config.mm`` file appear as 
+
+
+
+
+
+
+
+
     
 Linux: Ubuntu (18.04) and Debian
 --------------------------------
@@ -87,8 +99,8 @@ Linux: REHL, CentOS, Fedora
 Linux: Anaconda3/conda
 ----------------------
 
-Linux: with command modules
----------------------------
+Linux: with environment modules
+-------------------------------
 
 MacOSX: Macports 
 ----------------
