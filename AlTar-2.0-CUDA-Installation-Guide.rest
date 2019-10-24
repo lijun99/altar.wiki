@@ -174,6 +174,71 @@ Linux: REHL, CentOS, Fedora
 
 Linux: Anaconda3/conda
 ----------------------
+Download the most recent version of `Anaconda3 <https://www.anaconda.com/distribution/#download-section>`__, and install it, e.g., to ${HOME}/anaconda3 directory. 
+
+Install the required libraries/packages
+::
+
+  $ conda install gcc_linux-64 gxx_linux-64
+  $ conda install gsl openmpi postgresql 
+  $ conda install make
+  # hdf5 is preinstalled
+
+Make some links
+::
+  
+    $ cd ${HOME}/anaconda3/bin
+    $ ln -sf make gmake
+    $ ln -sf x86_64-conda_cos6-linux-gnu-gcc gcc
+    $ ln -sf x86_64-conda_cos6-linux-gnu-g++ g++
+    $ ln -sf x86_64-conda_cos6-linux-gnu-ld ld
+   
+Prepare a ``config.mm`` file in ${HOME}/.mm/
+::
+
+    # file config.mm
+
+    conda.dir = ${HOME}/anaconda3
+
+    # gsl
+    gsl.dir = ${conda.dir}
+   
+    # mpi
+    mpi.dir = ${conda.dir}
+    mpi.binpath = /usr/bin
+    mpi.flavor = openmpi
+    mpi.executive = mpirun
+
+    # hdf5
+    hdf5.dir = ${conda.dir}
+
+    # postgresql
+    libpq.dir = ${conda.dir}
+
+    # mkl
+    mkl.dir = ${conda.dir}
+ 
+
+    # python3
+    python.version = 3.7
+    python.dir = ${conda.dir}
+    python.incpath = ${conda.dir}/include/python3.7m
+    python.libpath = ${conda.dir}/lib
+
+    # numpy
+    numpy.dir = ${conda.dir}/lib/python3.7/site-packages/numpy/core
+
+    # cuda; may be different for different systems
+    cuda.dir = /usr/local/cuda/cuda-10.1
+    cuda.libpath = ${cuda.dir}/lib64
+    cuda.libraries := cudart cublas curand cusolver
+
+    # end of file
+
+
+
+  
+
 
 Linux: with environment modules
 -------------------------------
