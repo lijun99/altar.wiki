@@ -1,15 +1,15 @@
-=================================
+#################################
 AlTar 2.0 CUDA Installation Guide
-=================================
+#################################
 
 .. sectnum::
 
 .. contents:: Table of Contents
 
 Overview
-~~~~~~~~
+========
 
-AlTar is based on pyre_, which a framework to build scientific applications with Python. In order to install and run altar, one needs to download the source code of pyre and altar, and compile/install these two packages from the source code. (Other installation methods, such as conda, pip, or docker container may be supported in the future). 
+The AlTar application is built upon pyre_, a framework to build scientific applications with Python. In order to install and run altar, one needs to download the source code of pyre and altar, and compile/install these two packages from the source code. (Other installation methods, such as conda, pip, or docker container may be supported in the future). 
 
 An altar/pyre application package (including altar itself and various packages in pyre) in general has mixed Python and C/C++/CUDA/Fortran code, as well as Python extension/wrappers. The convention to organize the source files (e.g., in SRC directory) and the compiled products (e.g., in DEST directory) is as follows, taking an application named MyApp as an example,
 
@@ -41,7 +41,7 @@ In brief, the steps to install AlTar are as follows:
 #. compile and install ``altar``. 
 
 Downloads
-~~~~~~~~~
+=========
 
 Currently, the CUDA extensions are not fully merged to the master branch. To install and run the CUDA version of AlTar 2.0, one needs to use ``git`` to pull pyre and altar packages from `pyre cuda branch`_ and `altar cuda branch`_, respectively.
 
@@ -61,7 +61,7 @@ Download the mm/pyre/altar from their ``github`` repositories
 You shall observe three directories ``mm``, ``pyre``, ``altar`` under ``${HOME}/tools/src`` directory. 
 
 Prerequisites
-~~~~~~~~~~~~~
+=============
 
 List of required libraries
 --------------------------
@@ -74,24 +74,100 @@ To compile altar/pyre, the libraries or packages are required:
 * ``hdf5`` 
 * ``postgresql`` 
 * ``mpi``:   ``openmpi`` with ``--enable-mpi-cxx`` option. Other MPI implementations such as MPICH, Intel MPI are also supported. 
-*  ``make >= 4``
+*  ``make >= 4.2.1``
 *  ``cuda >= 9.0`` (certain linear algebra routines are only available after 9.0)   
 * An accelerated BLAS library (recommended), such as ``atlas``, ``openblas``, ``mkl``. 
 
 Prepare the ``config.mm`` file
 ------------------------------
 The ``mm`` build tool requires ``config.mm`` to locate dependent libraries or packages. Taking Ubuntu 18.04 as an example, the ``config.mm`` file appear as 
+::
 
+    # file config.mm
 
+    # gsl
+    gsl.dir = /usr
+    gsl.incpath = /usr/include
+    gsl.libpath = /usr/lib/x86_64-linux-gnu
 
+    # mpi
+    mpi.dir = /usr/lib/x86_64-linux-gnu/openmpi/
+    mpi.binpath = /usr/bin
+    mpi.incpath = /usr/lib/x86_64-linux-gnu/openmpi/include
+    mpi.libpath = /usr/lib/x86_64-linux-gnu/openmpi/lib
+    mpi.flavor = openmpi
+    mpi.executive = mpirun
 
+    # hdf5
+    hdf5.dir = /usr
+    hdf5.incpath = /usr/include
+    hdf5.libpath = /usr/lib/x86_64-linux-gnu
 
+    # postgresql
+    libpq.dir = /usr
+    libpq.incpath = /usr/include/postgresql
+    libpq.libpath = /usr/lib/x86_64-linux-gnu
 
+    # openblas
+    openblas.dir = /usr
+    openblas.libpath = /usr/lib/x86_64-linux-gnu
 
+    # python3
+    python.version = 3.6
+    python.dir = /usr
+    python.binpath = /usr/bin
+    python.incpath = /usr/include/python3.6m
+    python.libpath = /usr/lib/python3.6
 
+    # numpy
+    numpy.dir = /usr/lib/python3/dist-packages/numpy/core
+
+    # cuda
+    cuda.dir = /usr/local/cuda
+    cuda.binpath = /usr/local/cuda/bin
+    cuda.incpath = /usr/local/cuda/include
+    cuda.libpath = /usr/local/cuda/lib64 /usr/lib/x86_64-linux-gnu/
+    cuda.libraries := cudart cublas curand cusolver
+
+    # end of file
+
+The ``config.mm`` can be kept at ``PROJ/.mm`` directory (e.g., ``pyre/.mm``), or user's home directory ``${HOME}/.mm`` to be shared by all pyre/altar projects.
     
 Linux: Ubuntu (18.04) and Debian
 --------------------------------
+
+Install required packages
+~~~~~~~~~~~~~~~~~~~~~~~~~
+::
+
+    $ sudo apt update && sudo apt install -y gcc g++ python3 python3-dev python3-numpy python3-h5py libgsl-dev libopenblas-dev libpq-dev libopenmpi-dev libhdf5-serial-dev make git
+
+
+``config.mm``
+~~~~~~~~~~~~~
+See above.
+
+Common issues
+~~~~~~~~~~~~~
+* locales. If you see the error 
+::
+  
+    UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 18: ordinal not in range(128)
+
+you might need to update your locale, e.g., 
+::
+
+    $ sudo apt install locales
+    $ sudo locale-gen --no-purge --lang en_US.UTF-8
+    $ sudo update-locale LANG=en_US.UTF-8 LANGUAGE
+
+* make version. The system installed version is 4.1; you need to update make
+::
+
+    $ wget http://mirrors.kernel.org/ubuntu/pool/main/m/make-dfsg/make_4.2.1-1.2_amd64.deb
+    $ sudo dpkg -i make_4.2.1-1.2_amd64.deb
+    $ sudo ln -s /usr/bin/make /usr/bin/gmake
+
 
 Linux: REHL, CentOS, Fedora
 ---------------------------
@@ -106,8 +182,125 @@ MacOSX: Macports
 ----------------
 
 Build pyre
-~~~~~~~~~~
+==========
+After preparing all required libraries/packages and the ``config.mm`` file (in ``pyre/.mm`` or ``${HOME}/.mm``), you need to compile and install pyre at first. 
 
+Make an alias of the mm_ command, in ``bash``
+::
+
+    $ alias mm='python3 ${HOME}/tools/src/mm/mm.py'
+ 
+or in ``csh/tcsh``,
+::
+
+    $ alias mm 'python3 ${HOME}/tools/src/mm/mm.py'
+
+Now, you can compile ``pyre`` by
+::
+
+    $ cd ${HOME}/tools/src/pyre
+    $ mm
+
+By default, the compiled files are located at ``${HOME}/tools/src/pyre/products/debug-shared-linux-x86_64``. If you need to customize the installation, you can check the options offered by ``mm`` by
+::
+
+    $ mm --help
+
+For example, if you prefer to install pyre to a system folder, you may use ``--prefix`` option, such as
+::
+
+    $ mm --prefix=/usr/local
+
+After compiling/installation, you need to set up some environmental variables for other applications to access
+``pyre``, for example, create a ``${HOME}/.pyre.rc`` for ``bash``, 
+::
+    
+    # file .pyre.rc
+    export PYRE_DIR=${HOME}/tools/src/pyre/products/debug-shared-linux-x86_64
+    export PATH=${PYRE_DIR}/bin:$PATH
+    export LD_LIBRARY_PATH=${PYRE_DIR}/lib:$LD_LIBRARY_PATH
+    export PYTHONPATH=${PYRE_DIR}/packages:$PYTHONPATH
+    export MM_INCLUDES=${PYRE_DIR}/include
+    export MM_LIBPATH=${PYRE_DIR}/lib
+    # end of file
+
+or ``${HOME}/.pyre.cshrc`` for ``csh/tcsh``,
+::
+    # file .pyre.cshrc
+    setenv PYRE_DIR "${HOME}/tools/src/pyre/products/debug-shared-linux-x86_64"
+    setenv PATH "${PYRE_DIR}/bin:$PATH"
+    setenv LD_LIBRARY_PATH "${PYRE_DIR}/lib:$LD_LIBRARY_PATH"
+    setenv PYTHONPATH "${PYRE_DIR}/packages:$PYTHONPATH"
+    setenv MM_INCLUDES "${PYRE_DIR}/include"
+    setenv MM_LIBPATH "${PYRE_DIR}/lib"
+    # end of file
+
+You will also need to append ``pyre`` configurations to ``${HOME}/.mm/config.mm`` or ``MYPROJ/.mm/config.mm`` for other applications to access ``pyre``,
+::
+
+    # append to the following lines to an existing config.mm
+    # pyre
+    pyre.dir =  ${HOME}/tools/src/pyre/products/debug-shared-linux-x86_64
+    pyre.libraries := pyre journal ${if ${value cuda.dir}, pyrecuda}
+
+
+Build AlTar2
+============
+First, make sure that you have a prepared ``config.mm`` file, which also includes the ``pyre`` configuration, in either ``altar/.mm/`` or ``${HOME}/.mm`` directory. For example 
+::
+    $ cd ${HOME}/tools/src/altar
+    $ cp ${HOME}/tools/src/pyre/.mm/config.mm .mm/
+and append ``pyre.dir`` and ``pyre.libraries`` to ``.mm/config.mm`` as shown above.
+
+Then you can build AlTar2 by
+::
+
+
+    $ cd ${HOME}/tools/src/altar
+    $ mm
+
+Similar to ``pyre`` installation, the products are located at ``${HOME}/tools/src/altar/products/debug-shared-linux-x86_64``. You may choose to customize the installation with ``mm`` options, or simply copy the products to somewhere you prefer. 
+
+Also, you need to set up some environmental variables for ``altar`` as well, for example, create a ``${HOME}/.altar2.rc`` for ``bash``,
+::
+    
+    # file .altar2.rc
+    export ALTAR2_DIR=${HOME}/tools/src/altar/products/debug-shared-linux-x86_64
+    export PATH=${ALTAR2_DIR}/bin:$PATH
+    export LD_LIBRARY_PATH=${ALTAR2_DIR}/lib:$LD_LIBRARY_PATH
+    export PYTHONPATH=${ALTAR2_DIR}/packages:$PYTHONPATH
+    # end of file
+
+or ``${HOME}/.altar2.cshrc`` for ``csh/tcsh``,
+::
+    # file .altar2.cshrc
+    setenv ALTAR2_DIR "${HOME}/tools/src/altar/products/debug-shared-linux-x86_64"
+    setenv PATH "${ALTAR2_DIR}/bin:$PATH"
+    setenv LD_LIBRARY_PATH "${ALTAR2_DIR}/lib:$LD_LIBRARY_PATH"
+    setenv PYTHONPATH "${ALTAR2_DIR}/packages:$PYTHONPATH"
+    # end of file 
+
+Before running an altar/pyre application, you need to load the altar/pyre environmental settings
+::
+
+    $ source ${HOME}/.pyre.rc
+    $ source ${HOME}/.altar.rc
+
+
+Tests and Examples
+==================
+Pyre tests are available at ``${HOME}/tools/src/pyre/tests``. 
+
+AlTar examples are are available for different models. Taking the linear model as an example, 
+::
+
+    $ cd ${HOME}/tools/src/altar/models/linear/examples
+    $ linear
+
+For details how to run AlTar applications, please refer to `User Guide`_. 
+
+FAQs
+====
       
 
 
@@ -117,5 +310,6 @@ Build pyre
 .. _pyre cuda branch: https://github.com/lijun99/pyre
 .. _mm: https://github.com/aivazis/mm
 .. _altar-install: https://github.com/lijun99/altar-install
+.. _User Guide: https://github.com/lijun99/altar/wiki/AlTar-2.0-CUDA-User-Guide
 
 
