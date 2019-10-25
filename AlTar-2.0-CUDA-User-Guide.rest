@@ -8,25 +8,30 @@ AlTar 2.0 CUDA User Guide
 
 
 Overview
-~~~~~~~~
+========
+
+AlTar 2.0  is based on the pyre_ framework. An altar application has following configurable components:
+
+* shell, which manages which 
 
 
-Seismic Static/KinematicG Models
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Slipmodel for Seismic Static and Kinematic inversions 
+=====================================================
 
 Static Inversion script
 -----------------------
 The static inversion is a linear model, d = G M, where G (Green's function) is a matrix with the dimension(observations, parameters), M (strike/dip slips for each patch) is a vector of the size equal to the total number of parameters, and d (data) is a vector of the size equal to the number of observed data points.
 
-A sample script for static inversion ``cudastatic.pfg``
+A sample script for static inversion ``static.pfg``
 
 ::
 
     ; the static uoᴉsɹǝʌuᴉ example
-    ; application name
-    cudastatic:
-
-        ; model = altar.models.seismic.cuda.static
+    ; application name (has to be the same with the application name) 
+    slipmodel: 
+        
+        ; model 
+        model = altar.models.seismic.cuda.static
         model:
 
             ; the name (also the directory for input files) of the specific case
@@ -206,3 +211,9 @@ The Bayesian sampling results are written to a directory specified under archive
 while ``output_freq`` specifies how frequent (in beta steps) you prefer the sampling results are written to files. The final results will always be outputted.
 
 Each output is in HDF5 format, with names ``step_nnn.h5``. ``nnn`` is the number of the beta step. The HDF5 includes three data groups, Annealer, ParameterSets, and Bayesian. Annealer group includes datasets which provide annealing information, such as beta, the covariance matrix for gaussian proposal. Parametersets group includes all parametersets. Instead of one big theta, we now sort them into different datasets according to their names, each data set has the dimension (samples, count). Bayesian group includes prior, datalikelihood, and posterior datasets (each has the dimension samples), which are Bayesian statistics for each sample.
+
+
+.. _altar: https://github.com/AlTarFramework/altar
+.. _altar cuda branch: https://github.com/lijun99/altar
+.. _pyre: https://github.com/pyre/pyre
+.. _pyre cuda branch: https://github.com/lijun99/pyre
