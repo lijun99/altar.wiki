@@ -147,42 +147,20 @@ Install required packages
 ~~~~~~~~~~~~~
 See above.
 
-Common issues
-~~~~~~~~~~~~~
-* locales. If you see the error 
-::
-  
-    UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 18: ordinal not in range(128)
-
-you might need to update your locale, e.g., 
-::
-
-    $ sudo apt install locales
-    $ sudo locale-gen --no-purge --lang en_US.UTF-8
-    $ sudo update-locale LANG=en_US.UTF-8 LANGUAGE
-
-* make version. The system installed version is 4.1; you need to update make
-::
-
-    $ wget http://mirrors.kernel.org/ubuntu/pool/main/m/make-dfsg/make_4.2.1-1.2_amd64.deb
-    $ sudo dpkg -i make_4.2.1-1.2_amd64.deb
-    $ sudo ln -s /usr/bin/make /usr/bin/gmake
 
 
 Linux: REHL, CentOS, Fedora
 ---------------------------
 
-Linux: Anaconda3/conda
+Linux: Anaconda3
 ----------------------
 Download the most recent version of `Anaconda3 <https://www.anaconda.com/distribution/#download-section>`__, and install it, e.g., to ${HOME}/anaconda3 directory. 
 
 Install the required libraries/packages
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ::
 
-  $ conda install gcc_linux-64 gxx_linux-64
-  $ conda install gsl openmpi postgresql 
-  $ conda install make
-  # hdf5 is preinstalled
+  $ conda install -c conda-forge gcc_linux-64 gxx_linux-64 make openmpi gsl postgresql hdf5
 
 Make some links
 ::
@@ -193,7 +171,9 @@ Make some links
     $ ln -sf x86_64-conda_cos6-linux-gnu-g++ g++
     $ ln -sf x86_64-conda_cos6-linux-gnu-ld ld
    
-Prepare a ``config.mm`` file in ${HOME}/.mm/
+Prepare a ``config.mm`` file 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+in ${HOME}/.mm/
 ::
 
     # file config.mm
@@ -213,11 +193,7 @@ Prepare a ``config.mm`` file in ${HOME}/.mm/
     hdf5.dir = ${conda.dir}
 
     # postgresql
-    libpq.dir = ${conda.dir}
-
-    # mkl
-    mkl.dir = ${conda.dir}
- 
+    libpq.dir = ${conda.dir} 
 
     # python3
     python.version = 3.7
@@ -234,10 +210,6 @@ Prepare a ``config.mm`` file in ${HOME}/.mm/
     cuda.libraries := cudart cublas curand cusolver
 
     # end of file
-
-
-
-  
 
 
 Linux: with environment modules
@@ -275,6 +247,7 @@ For example, if you prefer to install pyre to a system folder, you may use ``--p
 ::
 
     $ mm --prefix=/usr/local
+
 
 After compiling/installation, you need to set up some environmental variables for other applications to access
 ``pyre``, for example, create a ``${HOME}/.pyre.rc`` for ``bash``, 
@@ -320,7 +293,6 @@ and append ``pyre.dir`` and ``pyre.libraries`` to ``.mm/config.mm`` as shown abo
 Then you can build AlTar2 by
 ::
 
-
     $ cd ${HOME}/tools/src/altar
     $ mm
 
@@ -363,6 +335,52 @@ AlTar examples are are available for different models. Taking the linear model a
     $ linear
 
 For details how to run AlTar applications, please refer to `User Guide`_. 
+
+Common issues
+=============
+
+locales
+-------
+If you see the error 
+::
+  
+    UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 18: ordinal not in range(128)
+
+you might need to update your locale, e.g., 
+::
+
+    $ sudo apt install locales
+    $ sudo locale-gen --no-purge --lang en_US.UTF-8
+    $ sudo update-locale LANG=en_US.UTF-8 LANGUAGE
+
+
+GNU make version 
+----------------
+For Ubuntu 18.04, the system installed make version is 4.1; you need to update make
+::
+
+    $ wget http://mirrors.kernel.org/ubuntu/pool/main/m/make-dfsg/make_4.2.1-1.2_amd64.deb
+    $ sudo dpkg -i make_4.2.1-1.2_amd64.deb
+    $ sudo ln -s /usr/bin/make /usr/bin/gmake
+
+Cannot find ``gmake``
+---------------------
+when the command of GNU make is ``make`` instead of ``gmake``, please set the environmental variable 
+::
+
+    $ export GNU_MAKE=make # for bash
+    $ setenv GNU_MAKE make # for csh/tcsh
+
+or set the variable when calling mm,
+::
+    
+    $ GNU_MAKE=make mm
+
+
+Cannot find ``cublas_v2.h`` 
+---------------------------
+For certain Linux systems, NVIDIA installer installs ``cublas`` to the system directory ``/usr/include`` and ``/usr/lib/x86_64-linux-gnu`` instead of ``/usr/local/cuda``. In this case, please add the include and library paths to ``cuda.incpath`` and ``cuda.libpath`` in ``config.mm`` file. 
+ 
 
 FAQs
 ====
