@@ -4,4 +4,4 @@
 
 [User Guide](https://github.com/lijun99/altar/wiki/AlTar-2.0-CUDA-User-Guide)
 
-[Programming Guide](https://github.com/lijun99/altar/wiki/AlTar-2.0-Programming-Guide)
+[Programming Guide](https://github.com/lijun99/altar/wiki/AlTar(2.0)-Programming-Guide)
