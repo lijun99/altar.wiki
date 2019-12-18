@@ -9,7 +9,17 @@ AlTar 2.0 CUDA Installation Guide
 Overview
 ========
 
-The AlTar application is built upon pyre_, a framework to build scientific applications with Python. In order to install and run altar, one needs to download the source code of pyre and altar, and compile/install these two packages from the source code. (Other installation methods, such as conda, pip, or docker container may be supported in the future). 
+The AlTar application is built upon pyre_, a framework to build Python scientific applications. In order to install and run altar, one needs to download the source code of pyre_ and altar_, and compile/install these two packages from the source code. (Other installation methods, such as conda, pip, or docker container may be supported in the future). 
+
+In brief, the steps to install AlTar are as follows:
+
+#. check/install all the prerequisite libraries/packages;
+#. download the source code of pyre_ and altar_ (for GPU/CUDA versions, download from `pyre cuda branch`_ and `altar cuda branch`_ instead), as well as the mm_ build tool from github;
+#. prepare ``config.mm`` file to provide path information of the prerequisite libraries/packages;
+#. compile and install ``pyre``; add the path information for ``pyre`` products to ``config.mm``;
+#. compile and install ``altar``. 
+
+
 
 An altar/pyre application package (including altar itself and various packages in pyre) in general has mixed Python and C/C++/CUDA/Fortran code, as well as Python extension/wrappers. The convention to organize the source files (e.g., in SRC directory) and the compiled products (e.g., in DEST directory) is as follows, taking an application named MyApp as an example,
 
@@ -28,17 +38,27 @@ We adopt the mm_ build tool (please note that it is different from the old mm, o
     python.incpath = /opt/anaconda3/include/python3.7m
     python.libpath = /opt/anaconda3/lib
 
-Examples of ``config.mm`` for various systems can be found at github: altar-install_. 
+Examples of ``config.mm`` for various systems can be found at github: altar2-install_. 
 
 You may put the ``config.mm`` file in the ``SRC/.mm`` directory, e.g., ``altar/.mm``, or in the ``${HOME}/.mm`` directory to be shared by all altar/pyre applications.
 
-In brief, the steps to install AlTar are as follows:
+Prerequisites
+=============
 
-#. download the source code of pyre_ and altar_ (or for Nvidia GPUs, download the cuda versions `pyre cuda branch`_ and `altar cuda branch`_) , as well as the mm_ build tool from github;
-#. check/install all the prerequisite libraries/packages;
-#. prepare ``config.mm`` file to provide path information of the prerequisite libraries/packages;
-#. compile and install ``pyre``; add the path information for ``pyre`` products to ``config.mm``;
-#. compile and install ``altar``. 
+List of required libraries
+--------------------------
+To compile altar/pyre, the libraries or packages are required:
+
+* ``python3  >= 3.6``
+*  Python packages: ``numpy``, ``h5py``
+* ``gcc >= gcc6``
+* ``gsl`` 
+* ``hdf5`` 
+* ``postgresql`` 
+* ``mpi``:   ``openmpi`` with ``--enable-mpi-cxx`` option. Other MPI implementations such as MPICH, Intel MPI are also supported. 
+*  ``make >= 4.2.1``
+*  ``cuda >= 9.0`` (certain linear algebra routines are only available after 9.0)   
+* An accelerated BLAS library (recommended), such as ``atlas``, ``openblas``, ``mkl``. 
 
 Downloads
 =========
@@ -60,23 +80,7 @@ Download the mm/pyre/altar from their ``github`` repositories
 
 You shall observe three directories ``mm``, ``pyre``, ``altar`` under ``${HOME}/tools/src`` directory. 
 
-Prerequisites
-=============
 
-List of required libraries
---------------------------
-To compile altar/pyre, the libraries or packages are required:
-
-* ``python3  >= 3.6``
-*  Python packages: ``numpy``, ``h5py``
-* ``gcc >= gcc6``
-* ``gsl`` 
-* ``hdf5`` 
-* ``postgresql`` 
-* ``mpi``:   ``openmpi`` with ``--enable-mpi-cxx`` option. Other MPI implementations such as MPICH, Intel MPI are also supported. 
-*  ``make >= 4.2.1``
-*  ``cuda >= 9.0`` (certain linear algebra routines are only available after 9.0)   
-* An accelerated BLAS library (recommended), such as ``atlas``, ``openblas``, ``mkl``. 
 
 Prepare the ``config.mm`` file
 ------------------------------
