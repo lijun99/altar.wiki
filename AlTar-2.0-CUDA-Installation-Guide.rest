@@ -1,8 +1,0 @@
-
-`AlTar 2.0 CUDA Installation Guide`_
-
- 
-
-.. _AlTar 2.0 CUDA Installation Guide: https://github.com/lijun99/altar2-documentation/blob/master/cuda/Installation.rst
-
-
